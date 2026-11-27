@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Blog Page</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101114;
+    color: white;
+}
+
+/* Navigation */
+header {
+    background: #191a20;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    color: #00d4ff;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    color: #00d4ff;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #191a20, #252a3b);
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #bbb;
+    font-size: 17px;
+}
+
+/* Search */
+.search-box {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.search-box input {
+    width: 80%;
+    max-width: 500px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+/* Categories */
+.categories {
+    text-align: center;
+    padding: 10px 15px 30px;
+}
+
+.categories button {
+    background: #252a3b;
+    color: white;
+    border: 1px solid #444;
+    padding: 10px 18px;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.categories button:hover,
+.categories button.active {
+    background: #00a8cc;
+}
+
+/* Blog Cards */
+.blog-container {
+    padding: 20px 8% 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.blog-card {
+    background: #1c1e26;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #30323d;
+    transition: 0.3s;
+}
+
+.blog-card:hover {
+    transform: translateY(-6px);
+}
+
+.blog-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.blog-content {
+    padding: 20px;
+}
+
+.blog-content span {
+    color: #00d4ff;
+    font-size: 13px;
+}
+
+.blog-content h2 {
+    margin: 12px 0;
+    font-size: 21px;
+}
+
+.blog-content p {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.read-btn {
+    display: inline-block;
+    margin-top: 15px;
+    background: #00a8cc;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Sections */
+.section {
+    padding: 55px 10%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+}
+
+.section p {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+/* Add Post Form */
+.form-container {
+    max-width: 550px;
+    margin: auto;
+    background: #1c1e26;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.form-container input,
+.form-container textarea,
+.form-container select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    background: #30323d;
+    color: white;
+}
+
+.form-container textarea {
+    height: 100px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 13px;
+    background: #00a8cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    background: #191a20;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .blog-container {
+        padding: 15px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">My Blog Page</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#blogs">Blogs</a>
+        <a href="#add">Add Blog</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <h1>Welcome to My Blog</h1>
+    <p>Explore ideas, technology, education and knowledge.</p>
+</section>
+
+<!-- Search -->
+<div class="search-box">
+    <input type="text" id="searchInput"
+    placeholder="Search blog articles..."
+    oninput="searchBlogs()">
+</div>
+
+<!-- Categories -->
+<div class="categories">
+    <button class="active" onclick="filterBlogs('All', this)">All</button>
+    <button onclick="filterBlogs('Technology', this)">Technology</button>
+    <button onclick="filterBlogs('Education', this)">Education</button>
+    <button onclick="filterBlogs('Lifestyle', this)">Lifestyle</button>
+</div>
+
+<!-- Blog Posts -->
+<section class="blog-container" id="blogs">
+
+    <article class="blog-card" data-category="Technology">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700" alt="Technology">
+        <div class="blog-content">
+            <span>Technology</span>
+            <h2>Future of Technology</h2>
+            <p>Technology is changing the world and making our lives easier.</p>
+            <button class="read-btn" onclick="readMore(this)">Read More</button>
+            <p class="extra" hidden>Artificial intelligence, robotics and modern computers are transforming different industries and creating new opportunities.</p>
+        </div>
+    </article>
+
+    <article class="blog-card" data-category="Education">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=700" alt="Education">
+        <div class="blog-content">
+            <span>Education</span>
+            <h2>Importance of Education</h2>
+            <p>Education helps people gain knowledge and develop skills.</p>
+            <button class="read-btn" onclick="readMore(this)">Read More</button>
+            <p class="extra" hidden>Education improves critical thinking, confidence and problem-solving skills. It helps students prepare for their future careers.</p>
+        </div>
+    </article>
+
+    <article class="blog-card" data-category="Lifestyle">
+        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=700" alt="Lifestyle">
+        <div class="blog-content">
+            <span>Lifestyle</span>
+            <h2>Healthy Daily Habits</h2>
+            <p>Good habits can make our daily life better and more productive.</p>
+            <button class="read-btn" onclick="readMore(this)">Read More</button>
+            <p class="extra" hidden>Maintaining a regular routine, getting enough sleep and spending time learning can support a balanced lifestyle.</p>
+        </div>
+    </article>
+
+</section>
+
+<!-- Add New Blog -->
+<section class="section" id="add">
+    <h2>Add New Blog Post</h2>
+
+    <div class="form-container">
+        <input type="text" id="postTitle" placeholder="Enter blog title">
+
+        <select id="postCategory">
+            <option value="Technology">Technology</option>
+            <option value="Education">Education</option>
+            <option value="Lifestyle">Lifestyle</option>
+        </select>
+
+        <textarea id="postDescription" placeholder="Write your blog description"></textarea>
+
+        <button onclick="addBlog()">Publish Blog</button>
+    </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+    <h2>About Us</h2>
+    <p>My Blog Page is a simple blogging website where readers can explore articles related to technology, education and lifestyle. Our goal is to share useful information and knowledge.</p>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: annu99275331@gmail.com</p>
+    <p>Thank you for visiting My Blog Page!</p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 My Blog Page | Developed by Anurag Singh Manral</p>
+</footer>
+
+<script>
+
+// Read More Function
+function readMore(button) {
+    const extra = button.nextElementSibling;
+
+    if (extra.hidden) {
+        extra.hidden = false;
+        button.innerText = "Read Less";
+    } else {
+        extra.hidden = true;
+        button.innerText = "Read More";
+    }
+}
+
+// Search Function
+function searchBlogs() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+
+    document.querySelectorAll(".blog-card").forEach(card => {
+        let text = card.innerText.toLowerCase();
+
+        card.style.display = text.includes(input) ? "block" : "none";
+    });
+}
+
+// Category Filter
+function filterBlogs(category, button) {
+    document.querySelectorAll(".categories button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.querySelectorAll(".blog-card").forEach(card => {
+        if (category === "All" || card.dataset.category === category) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.getElementById("searchInput").value = "";
+}
+
+// Add New Blog Function
+function addBlog() {
+    let title = document.getElementById("postTitle").value.trim();
+    let category = document.getElementById("postCategory").value;
+    let description = document.getElementById("postDescription").value.trim();
+
+    if (title === "" || description === "") {
+        alert("Please fill all the fields!");
+        return;
+    }
+
+    let card = document.createElement("article");
+    card.className = "blog-card";
+    card.dataset.category = category;
+
+    let content = document.createElement("div");
+    content.className = "blog-content";
+
+    let tag = document.createElement("span");
+    tag.textContent = category;
+
+    let heading = document.createElement("h2");
+    heading.textContent = title;
+
+    let paragraph = document.createElement("p");
+    paragraph.textContent = description;
+
+    content.append(tag, heading, paragraph);
+    card.appendChild(content);
+
+    document.getElementById("blogs").prepend(card);
+
+    document.getElementById("postTitle").value = "";
+    document.getElementById("postDescription").value = "";
+
+    alert("Your blog has been published!");
+
+    document.getElementById("blogs").scrollIntoView();
+}
+
+</script>
+
+</body>
+</html>
